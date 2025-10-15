@@ -1,0 +1,60 @@
+@import "src/styles/config.scss";
+
+.section-faq {
+  @include flex-center(column);
+  background-color: #000;
+  padding: 363px 100px 0px 100px;
+  position: relative;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 100%),
+      206px
+    );
+    z-index: 1;
+  }
+
+  &::after {
+    @include gradient-layer(0.5, 0.25);
+    mix-blend-mode: multiply;
+  }
+
+  &-container {
+    width: 100%;
+    max-width: 1440px;
+    position: relative;
+    z-index: 5;
+  }
+
+  &-content {
+    display: flex;
+    gap: 36px;
+    padding: 77px 0px 0px 0px;
+  }
+}
+
+@media screen and (max-width: $large) {
+  .section-faq {
+    &-content {
+      gap: 26px;
+    }
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-faq {
+    padding: 236px 50px 0px 50px;
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .section-faq {
+    padding: 176px 20px 0px 20px;
+  }
+}

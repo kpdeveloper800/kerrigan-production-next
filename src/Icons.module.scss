@@ -1,0 +1,53 @@
+@import "src/styles/config.scss";
+
+.btn-arrow-container {
+  @include flex-center(row);
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid $white;
+  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.down {
+  rotate: 90deg;
+}
+
+.up {
+  rotate: -90deg;
+}
+
+@media screen and (max-width: $large) {
+  .logo {
+    display: none;
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .play-btn {
+    scale: 0.8;
+  }
+
+  .logo {
+    display: none;
+  }
+}
+
+@media screen and (max-width: $small) {
+  .btn-arrow-container {
+    width: 35px;
+    height: 35px;
+  }
+
+  .btn-arrow {
+  }
+
+  .play-btn {
+    scale: 0.7;
+  }
+
+  .logo {
+    display: block;
+  }
+}

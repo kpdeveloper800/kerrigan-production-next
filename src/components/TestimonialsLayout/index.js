@@ -1,0 +1,1 @@
+export { TestimonialsLayout } from "./TestimonialsLayout";

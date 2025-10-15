@@ -1,0 +1,39 @@
+@import "src/styles/config";
+
+.horizontal {
+  @include flex-center(column);
+  gap: 16px;
+}
+
+.vertical {
+  @include flex-center(row);
+  gap: 16px;
+}
+
+.link {
+  @include flex-center(row);
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: 0.15s;
+
+  & svg path {
+    transition: 0.15s;
+  }
+
+  &:hover {
+    border: 1px solid $beige;
+  }
+
+  &:hover svg path {
+    fill: $beige;
+    fill-opacity: 1;
+  }
+}
+
+@media screen and (max-width: $small) {
+  .horizontal {
+    display: none;
+  }
+}

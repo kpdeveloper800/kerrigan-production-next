@@ -1,0 +1,88 @@
+@import "src/styles/config.scss";
+
+.section-testimonials {
+  @include flex-center(column);
+  position: relative;
+  padding: 317px 100px 0px 100px;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%),
+      115px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.5, 0.25);
+    mix-blend-mode: multiply;
+  }
+
+  &-reviews {
+    @include flex-center(column);
+    max-width: 1360px;
+    width: 100%;
+    margin-top: 318px;
+  }
+
+  &-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 380px);
+    grid-template-rows: repeat(auto-fill, 380px);
+    gap: 60px;
+  }
+
+  &-btn {
+    width: fit-content;
+    padding: 14px 48px;
+    border-radius: 52px;
+    border: 1px solid #c9c9c9;
+    background: rgba(255, 255, 255, 0.15);
+    color: $white;
+    font-size: 24px;
+    font-weight: 500;
+    margin-top: 70px;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.234);
+    }
+  }
+}
+
+@media screen and (max-width: $large) {
+  .section-testimonials {
+    &-masonry {
+      grid-template-columns: repeat(2, 380px);
+      grid-template-rows: repeat(auto-fill, 380px);
+      gap: 60px;
+    }
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-testimonials {
+    padding: 317px 50px 0px 50px;
+
+    &-masonry {
+      grid-template-columns: repeat(2, 360px);
+      grid-template-rows: repeat(auto-fill, 430px);
+      gap: 20px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .section-testimonials {
+    padding: 200px 20px 0px 20px;
+
+    &-masonry {
+      grid-template-columns: repeat(1, 350px);
+      grid-template-rows: repeat(auto-fill, 440px);
+      gap: 20px;
+    }
+
+    &-reviews {
+      margin-top: 64px;
+    }
+  }
+}

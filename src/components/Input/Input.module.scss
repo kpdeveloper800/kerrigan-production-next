@@ -1,0 +1,43 @@
+@import "src/styles/config";
+
+.textarea,
+.input {
+  display: block;
+  border-bottom: 2px solid #838383;
+  background: transparent;
+  width: 100%;
+  color: $gray-600;
+  font-size: 20px;
+  font-weight: 400;
+  padding: 0px 0px 11px 0px;
+}
+
+.textarea::placeholder,
+.input::placeholder {
+  color: $gray-600;
+  opacity: 1;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.input {
+  margin-bottom: 51px;
+}
+
+.textarea {
+  margin-bottom: 12px;
+  max-height: 79px;
+  resize: none;
+}
+
+@media screen and (max-width: $small) {
+  .textarea,
+  .input {
+    padding: 0px 0px 7px 0px;
+  }
+
+  .textarea::placeholder,
+  .input::placeholder {
+    font-size: 18px;
+  }
+}

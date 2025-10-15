@@ -1,0 +1,160 @@
+@import "src/styles/config.scss";
+
+.section-hero {
+  padding: 108px 100px 0px 100px;
+  @include flex-center(column);
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 100%),
+      206px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.8, 0.41);
+  }
+
+  &-video-wrapper {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &-video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+
+  &-container {
+    max-width: 1440px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  &-content {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &-header {
+    @include beige-header;
+    line-height: 105.037%;
+    font-size: 142px;
+    margin-bottom: 24px;
+    max-width: 854px;
+  }
+
+  &-info {
+    @include gray-title;
+    max-width: 610px;
+    margin-bottom: 83px;
+
+    span {
+      color: $gray-100;
+    }
+  }
+}
+
+.section-commercials {
+  @include flex-center(row);
+  background-color: $black;
+  margin: 0 auto;
+}
+
+.scroll {
+  display: none;
+  text-decoration: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e1e1e1;
+  border-radius: 50%;
+  position: relative;
+  animation: down 2.5s infinite;
+  -webkit-animation: down 2.5s infinite;
+  margin: 0 auto;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-left: 1px solid #e1e1e1;
+    border-bottom: 1px solid #e1e1e1;
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}
+
+@keyframes down {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translateY(15px);
+  }
+  40% {
+    transform: translate(0);
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-hero {
+    padding: 108px 40px 0px 40px;
+
+    &-content {
+      gap: 50px;
+    }
+
+    &-header {
+      font-size: 96px;
+      margin-bottom: 34px;
+      max-width: 500px;
+    }
+
+    &-info {
+      font-size: 22px;
+      margin-bottom: 83px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .section-hero {
+    padding: 78px 30px 0px 30px;
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    &-header {
+      font-size: 48px;
+      line-height: 125%;
+      margin-bottom: 24px;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    &-info {
+      font-size: 16px;
+      max-width: 320px;
+      text-align: center;
+      margin: 0 auto 24px;
+    }
+  }
+  .scroll {
+    display: block;
+  }
+}

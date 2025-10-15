@@ -1,0 +1,37 @@
+@import "src/styles/config";
+
+.footer {
+  background-color: $black;
+  color: $white;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 69px 30px;
+
+  a {
+    border: 1px solid $white;
+  }
+
+  path {
+    fill-opacity: 1;
+  }
+}
+
+.info {
+  line-height: 2;
+}
+
+@media screen and (max-width: $small) {
+  .footer {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 49px 20px;
+  }
+
+  .info {
+    text-align: center;
+  }
+}

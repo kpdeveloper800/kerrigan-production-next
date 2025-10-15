@@ -1,0 +1,77 @@
+@import "src/styles/config.scss";
+
+.section-contact {
+  padding: 346px 0px 220px 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%),
+      115px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.2, 0.1);
+  }
+
+  &-container {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  &-header {
+    @include beige-header;
+    font-size: 128px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  &-info {
+    @include gray-title;
+    text-align: center;
+    z-index: 5;
+    max-width: 609px;
+    margin-bottom: 142px;
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-contact {
+    padding: 236px 0px 100px 0px;
+
+    &-header {
+      font-size: 96px;
+      margin-bottom: 16px;
+    }
+
+    &-container {
+      flex-direction: column;
+      gap: 120px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .section-contact {
+    padding: 176px 20px 64px 20px;
+
+    &-header {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    &-info {
+      font-size: 22px;
+      margin-bottom: 64px;
+    }
+  }
+}

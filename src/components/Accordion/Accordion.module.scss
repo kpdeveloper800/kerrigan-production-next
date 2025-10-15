@@ -1,0 +1,101 @@
+@import "src/styles/config";
+
+.content {
+  width: 100%;
+  max-width: 1440px;
+  position: relative;
+  z-index: 5;
+}
+
+.card {
+  margin-bottom: 36px;
+
+  &-btn {
+    border-radius: 6px 6px 0px 0px;
+    border: 2px solid #878787;
+    background: rgba(253, 241, 233, 0.1);
+    backdrop-filter: blur(8px);
+    padding: 25px 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background: rgba(253, 241, 233, 0.25);
+    }
+  }
+
+  &-title {
+    color: $off-white-100;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 110%;
+    text-align: start;
+    max-width: 540px;
+    margin-right: 10px;
+  }
+  &-info {
+    border-radius: 0px 0px 6px 6px;
+    border: 2px solid #878787;
+    border-top: none;
+    background: rgba(178, 164, 148, 0.25);
+    padding: 25px 30px;
+    color: $white;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 150%;
+  }
+}
+
+.list {
+  list-style-type: square;
+  margin-left: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.closed {
+  border-radius: 6px;
+}
+
+@media screen and (max-width: $large) {
+  .card {
+    margin-bottom: 26px;
+
+    &-btn {
+      padding: 20px 25px;
+    }
+
+    &-title {
+      font-size: 28px;
+    }
+
+    &-info {
+      padding: 20px 25px;
+      font-size: 22px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .card {
+    margin-bottom: 16px;
+
+    &-btn {
+      padding: 15px 12px;
+    }
+
+    &-title {
+      font-size: 20px;
+    }
+
+    &-info {
+      padding: 15px 12px;
+      font-size: 16px;
+      backdrop-filter: blur(4px);
+    }
+  }
+}

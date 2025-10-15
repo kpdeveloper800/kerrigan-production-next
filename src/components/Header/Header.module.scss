@@ -1,0 +1,94 @@
+@import "src/styles/config.scss";
+
+.header {
+  width: 100%;
+  position: fixed;
+  top: 24px;
+  z-index: 10;
+  padding: 0px 100px;
+}
+
+.sticky {
+  top: 0;
+  padding: 0px 0px;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 12px 30px;
+  max-width: 1440px;
+  border-radius: 12px;
+  border: 1px solid $gray-400;
+  background: $glass;
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: max-width 0.05s;
+}
+
+.sticky .container {
+  border: none;
+  border-radius: 0px;
+  max-width: 100%;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.btn {
+  background-color: $orange-200;
+  color: $white;
+  padding: 12px 21px;
+  font-size: 20px;
+  font-weight: 900;
+  border-radius: 12px;
+}
+
+.logo-link {
+  display: inline-flex;
+  max-width: 100px;
+}
+
+@media screen and (max-width: $large) {
+  .header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    padding: 0px 0;
+  }
+
+  .container {
+    padding: 12px 20px;
+    border-radius: 0px;
+    border: none;
+  }
+
+  .btn {
+    padding: 12px 17px;
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .header {
+    top: 0;
+    padding: 0px 0px;
+  }
+
+  .container {
+    padding: 2px 20px;
+    justify-content: space-between;
+    border-radius: 0px;
+    border: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .btn {
+    display: none;
+  }
+}

@@ -1,0 +1,188 @@
+@import "src/styles/config";
+
+.section-hero {
+  padding: 108px 100px 0px 100px;
+  @include flex-center(column);
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 100%),
+      206px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.8, 0.41);
+  }
+
+  &-container {
+    max-width: 1440px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  &-content {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &-header {
+    @include beige-header;
+    line-height: 105.037%;
+    font-size: 142px;
+    text-transform: uppercase;
+    max-width: 854px;
+  }
+
+  &-info {
+    @include gray-title;
+    max-width: 610px;
+    margin-bottom: 83px;
+  }
+}
+
+.section-testimonials {
+  padding: 72px 0px 168px 0px;
+  background-color: $black;
+
+  &-header {
+    @include beige-header;
+    font-size: 80px;
+    text-align: center;
+    margin-bottom: 82px;
+  }
+}
+
+.section-contact {
+  padding: 71px 0px 0px 0px;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%),
+      115px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.2, 0.1);
+  }
+
+  &-header {
+    @include beige-header;
+    font-size: 80px;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  &-container {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+  }
+}
+
+@media screen and (max-width: $large) {
+  .section-hero {
+    padding: 108px 100px 0px 100px;
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-hero {
+    padding: 108px 40px 0px 40px;
+
+    &-content {
+      gap: 50px;
+    }
+
+    &-header {
+      font-size: 96px;
+      margin-bottom: 34px;
+      max-width: 500px;
+    }
+
+    &-info {
+      font-size: 22px;
+      margin-bottom: 83px;
+    }
+  }
+
+  .section-contact {
+    height: auto;
+    padding: 71px 0px 71px 0px;
+
+    &-header {
+      margin-bottom: 90px;
+    }
+
+    &-container {
+      flex-direction: column;
+      gap: 120px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .visible-on-mobile {
+    display: flex;
+    flex-direction: row;
+  }
+  .section-hero {
+    padding: 78px 30px 0px 30px;
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 48px;
+    }
+
+    &-header {
+      font-size: 64px;
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    &-info {
+      font-size: 20px;
+      max-width: 480px;
+      margin-bottom: 33px;
+    }
+  }
+
+  .section-testimonials {
+    padding: 52px 0px 128px 0px;
+
+    &-header {
+      font-size: 64px;
+      line-height: 105.037%;
+      margin-bottom: 72px;
+    }
+  }
+
+  .section-contact {
+    &-container {
+      padding: 0px 20px;
+    }
+
+    &-header {
+      font-size: 64px;
+      margin-bottom: 90px;
+    }
+  }
+}

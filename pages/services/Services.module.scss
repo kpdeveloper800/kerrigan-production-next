@@ -1,0 +1,201 @@
+@import "src/styles/config.scss";
+
+.section-hero {
+  @include flex-center(row);
+  height: 100vh;
+  padding: 0px 100px;
+  position: relative;
+
+  &::before {
+    @include gradient-shadow(
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 100%),
+      206px
+    );
+  }
+
+  &::after {
+    @include gradient-layer(0.5, 0.25);
+    mix-blend-mode: multiply;
+  }
+}
+
+.section-services {
+  background-color: $black;
+  @include flex-center(row);
+  padding: 0px 220px;
+
+  &-list {
+    width: 100%;
+    max-width: 1024px;
+    counter-reset: section;
+  }
+
+  &-card {
+    border-bottom: 1px solid #454545;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    min-height: 219px;
+    margin-bottom: 88px;
+
+    &::before {
+      counter-increment: section;
+      content: "0" counter(section);
+      position: absolute;
+      left: calc(-95px + -67px);
+      top: 0;
+      display: flex;
+      justify-content: center;
+      font-family: "Anton", sans-serif;
+      font-size: 96px;
+      font-weight: 400;
+      line-height: 118.037%;
+      text-shadow: -1px 1px 0 $gray-700, 1px 1px 0 $gray-700,
+        1px -1px 0 $gray-700, -1px -1px 0 $gray-700;
+      border-bottom: none;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &-content {
+    align-self: flex-start;
+  }
+
+  &-header {
+    color: $white;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 118.037%;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+  }
+
+  &-info {
+    color: $gray-300;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 118.037%;
+    max-width: 688px;
+  }
+
+  &-link {
+    display: flex;
+    height: fit-content;
+    padding: 16px 25px;
+    border-radius: 6px;
+    border: 1px solid $gray-400;
+    background: rgba(255, 255, 255, 0.15);
+    color: $white;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    width: 100%;
+    max-width: 156px;
+    margin-left: 20px;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.236);
+    }
+  }
+}
+
+@media screen and (max-width: $large) {
+  .section-services {
+    padding: 0px 160px;
+
+    &-card {
+      &::before {
+        left: calc(-95px + -30px);
+      }
+    }
+
+    &-info {
+      margin-bottom: 20px;
+    }
+  }
+}
+
+@media screen and (max-width: $medium) {
+  .section-hero {
+    padding: 0px 50px;
+  }
+
+  .section-services {
+    padding: 120px 30px 30px 30px;
+
+    &-card {
+      margin-bottom: 150px;
+
+      &::before {
+        left: 0;
+        top: -100px;
+        font-size: 76px;
+      }
+
+      &:last-child {
+        margin-bottom: 0px;
+      }
+    }
+
+    &-info {
+      font-size: 22px;
+    }
+  }
+}
+
+@media screen and (max-width: $small) {
+  .section-hero {
+    padding: 200px 20px 120px 20px;
+    height: auto;
+    position: relative;
+
+    &:before {
+      bottom: 0;
+    }
+  }
+
+  .section-services {
+    padding: 80px 20px 30px 20px;
+    position: relative;
+    z-index: 2;
+
+    &-list {
+      width: 100%;
+      max-width: 1024px;
+    }
+
+    &-card {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-bottom: 120px;
+
+      &::before {
+        left: 0;
+        top: -70px;
+        font-size: 46px;
+      }
+    }
+
+    &-header {
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    &-info {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    &-link {
+      margin-left: 0px;
+      margin-bottom: 25px;
+    }
+  }
+}

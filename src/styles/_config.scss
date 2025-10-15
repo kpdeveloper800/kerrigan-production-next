@@ -1,0 +1,79 @@
+$off-white-100: #f1f1f1;
+
+$brown-100: #955d1b;
+
+$yellow-100: #d3ad55;
+
+$orange-200: #d67f1a;
+$orange-100: #ffb320;
+$beige: #cfc0a9;
+
+$gray-100: #f1f1f1;
+$gray-200: #c0c0c0;
+$gray-300: #c2c2c2;
+$gray-400: #c9c9c9;
+$gray-500: #c6bdb2;
+$gray-600: #ccc;
+$gray-700: #888888;
+
+$white: #fff;
+$black: #000;
+
+$glass: rgba(253, 241, 233, 0.1);
+$dark-glass: rgba(29, 28, 27, 0.99);
+
+$small: 768px;
+$medium: 1050px;
+$large: 1330px;
+
+@mixin transition-ease {
+  transition: all 0.2s ease-in-out;
+}
+
+@mixin flex-center($direction) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin gradient-layer($from-shade, $to-shade) {
+  content: "";
+  background: linear-gradient(
+    98deg,
+    rgba(0, 0, 0, $from-shade) 6.23%,
+    rgba(64, 64, 64, $to-shade) 100%
+  );
+  height: 100vh;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+
+@mixin gradient-shadow($background, $height) {
+  content: "";
+  background: $background;
+  height: $height;
+  width: 100%;
+  position: absolute;
+  bottom: calc(100% - 100vh);
+  z-index: 1;
+}
+
+@mixin beige-header {
+  color: $beige;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  position: relative;
+  z-index: 5;
+  line-height: 105.037%;
+}
+
+@mixin gray-title {
+  color: $gray-300;
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 118.037%;
+  z-index: 5;
+}

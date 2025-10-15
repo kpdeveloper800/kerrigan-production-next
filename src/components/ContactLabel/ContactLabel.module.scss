@@ -1,0 +1,76 @@
+@import "src/styles/config";
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  z-index: 5;
+
+  &::after {
+    content: "";
+    width: 224px;
+    height: 224px;
+    background-color: rgba(214, 127, 26, 0.63);
+    backdrop-filter: blur(6px);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 50%;
+    left: 35%;
+    transform: translate(0, 50%);
+  }
+}
+
+.title {
+  color: $white;
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 1.92px;
+  margin-bottom: 8px;
+  z-index: 6;
+}
+
+.info {
+  color: $white;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 128.688%;
+  letter-spacing: 1.12px;
+  display: block;
+  max-width: 239px;
+  z-index: 6;
+}
+
+@media screen and (max-width: $medium) {
+  .cta {
+    align-items: center;
+
+    &::after {
+      left: 50%;
+      transform: translate(-50%, 50%);
+    }
+  }
+
+  .info {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: $small) {
+  .cta {
+    display: none;
+    &::after {
+      width: 180px;
+      height: 180px;
+    }
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .info {
+    font-weight: 300;
+  }
+}
